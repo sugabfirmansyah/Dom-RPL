@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Todo List Modern</title>
+  <link rel="stylesheet" href="dom.css">
+</head>
+<body>
+  <div class="container">
+    <h1>✨ Todo List Modern</h1>
+    <div class="input-group">
+      <input type="text" id="task-input" placeholder="Tulis olahraga favoritmu">
+      <button id="add-button">Tambah</button>
+    </div>
+    <ul id="task-list"></ul>
+  </div>
+
+  <script>
+    const addButton = document.getElementById("add-button");
+    const taskInput = document.getElementById("task-input");
+    const taskList = document.getElementById("task-list");
+
+    function createTask(taskText) {
+      const li = document.createElement("li");
+
+      const taskDiv = document.createElement("div");
+      taskDiv.classList.add("task");
+
+      const checkbox = document.createElement("input");
+      checkbox.type = "checkbox";
+
+      const span = document.createElement("span");
+      span.textContent = taskText;
+
+      taskDiv.appendChild(checkbox);
+      taskDiv.appendChild(span);
+
+      const deleteBtn = document.createElement("button");
+      deleteBtn.textContent = "Hapus";
+      deleteBtn.classList.add("delete-btn");
+
+      li.appendChild(taskDiv);
+      li.appendChild(deleteBtn);
+
+      checkbox.addEventListener("change", () => {
+        taskDiv.classList.toggle("completed");
+      });
+
+      deleteBtn.addEventListener("click", () => {
+        li.classList.add("fade-out");
+        setTimeout(() => li.remove(), 400);
+      });
+
+      taskList.appendChild(li);
+    }
+
+    addButton.addEventListener("click", () => {
+      const taskText = taskInput.value.trim();
+      if (taskText !== "") {
+        createTask(taskText);
+        taskInput.value = "";
+      }
+    });
+
+    taskInput.addEventListener("keypress", (e) => {
+      if (e.key === "Enter") {
+        addButton.click();
+      }
+    });
+  </script>
+</body>
+</html>
